@@ -19,13 +19,13 @@ export function Station({ index, lead, children }: { index: number; lead: ReactN
 }
 
 /** A measured value with its label, set like a line on a departure board. */
-export function Reading({ label, value, note }: { label: string; value: ReactNode; note?: ReactNode }) {
+export function Reading({ label, value, note, code }: { label: string; value: ReactNode; note?: ReactNode; code?: boolean }) {
   return (
     <div className="reading">
       <dt>{label}</dt>
       <dd>
         <span className="reading__value">{value}</span>
-        {note && <span className="reading__note">{note}</span>}
+        {note && <span className={code ? 'reading__note reading__note--code' : 'reading__note'}>{note}</span>}
       </dd>
     </div>
   )

@@ -31,9 +31,14 @@ export function StripMap() {
 
   return (
     <nav className="strip" aria-label="Stops on this route">
-      <a className="strip__home" href="#top">
+      <a className="strip__home" href="#top" data-quiet={current >= 0}>
         Follow one photo
       </a>
+      {current >= 0 && (
+        <span className="strip__now" aria-hidden="true">
+          {STOPS[current].short}
+        </span>
+      )}
       <ol className="strip__line">
         {STOPS.map((stop, i) => {
           const state = i === current ? 'here' : i < current ? 'passed' : 'ahead'

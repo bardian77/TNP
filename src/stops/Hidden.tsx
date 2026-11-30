@@ -1,7 +1,7 @@
 import { Reading, Station } from '../components/Station'
 import { WorldMap } from '../components/WorldMap'
 import { useJourney } from '../journey'
-import { formatCoordinates } from '../lib/hidden'
+import { describePlace, formatCoordinates } from '../lib/hidden'
 import { formatBytes } from '../lib/metrics'
 
 const WHEN = new Intl.DateTimeFormat('en-GB', { dateStyle: 'full', timeStyle: 'short' })
@@ -11,11 +11,8 @@ export function Hidden() {
   if (!photo) return null
   const { hidden } = photo
   const empty = hidden.count === 0
-  const nearby = hidden.where
-    ? hidden.where.kilometres < 1
-      ? `In the centre of ${hidden.where.near}`
-      : `${Math.round(hidden.where.kilometres)} km from the centre of ${hidden.where.near}`
-    : null
+  const place = hidden.where ? describePlace(hidden.where) : null
+  const nearby = place ? place[0].toUpperCase() + place.slice(1) : null
 
   return (
     <Station
@@ -43,17 +40,19 @@ export function Hidden() {
             </div>
           ) : (
             <>
-              <h3>
-                This file carries {hidden.count} hidden {hidden.count === 1 ? 'fact' : 'facts'}
-              </h3>
+              <h3>The hidden note in this file</h3>
+              <p>
+                It has {hidden.count} {hidden.count === 1 ? 'entry' : 'entries'}. Most are camera housekeeping. These are the ones that say
+                something about you.
+              </p>
               <dl className="readings">
                 {hidden.where && (
-                  <Reading label="Where you stood" value={nearby} note={formatCoordinates(hidden.where.latitude, hidden.where.longitude)} />
+                  <Reading label="Where you stood" value={nearby} note={formatCoordinates(hidden.where.latitude, hidden.where.longitude)} code />
                 )}
                 {hidden.when && <Reading label="When" value={WHEN.format(hidden.when)} />}
                 {hidden.device && <Reading label="Taken with" value={hidden.device} note={hidden.lens ?? undefined} />}
                 {hidden.settings && <Reading label="Camera settings" value={hidden.settings} />}
-                {hidden.software && <Reading label="Software" value={hidden.software} />}
+                {hidden.software && <Reading label="Saved by software" value={hidden.software} note="the app or phone system that wrote the file" />}
               </dl>
               {!hidden.where && (
                 <p className="aside">No location was saved. The camera had location turned off, or the app that passed this file on removed it.</p>
@@ -73,7 +72,7 @@ export function Hidden() {
           <WorldMap
             latitude={hidden.where.latitude}
             longitude={hidden.where.longitude}
-            label={`Map with a marker ${nearby}`}
+            label={`Map with a marker ${place}`}
           />
           <div className="stack">
             <h3>The file knows where you were standing</h3>

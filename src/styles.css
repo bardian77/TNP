@@ -260,6 +260,10 @@ a {
   white-space: nowrap;
 }
 
+.strip__now {
+  display: none;
+}
+
 .strip__line {
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
@@ -291,6 +295,7 @@ a {
 
 .strip__stop > * {
   position: relative;
+  z-index: 1;
   display: grid;
   justify-items: center;
   gap: 4px;
@@ -341,23 +346,58 @@ a {
 }
 
 @media (max-width: 760px) {
+  .strip {
+    gap: 12px;
+  }
+
+  /* On a phone the strip names the stop you are at; the page title is just below it. */
   .strip__home {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    min-height: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .strip__now {
+    display: block;
+    font-weight: 850;
     font-size: 0.95rem;
+    white-space: nowrap;
   }
 
   .strip__name {
-    display: none;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .strip {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .strip__line {
+    grid-row: 1;
+    grid-column: 1;
+    justify-self: start;
+    max-width: 300px;
+  }
+
+  .strip__now {
+    grid-row: 1;
+    grid-column: 2;
   }
 
   .strip__stop > * {
     min-height: 44px;
-    min-width: 44px;
-    align-content: start;
-    padding-top: 2px;
+    align-content: center;
   }
 
-  .strip__line {
-    min-width: 264px;
+  .strip__stop::before {
+    top: 19px;
   }
 }
 
@@ -578,27 +618,44 @@ a {
 
   .map {
     display: grid;
-    gap: 28px;
+    --ring: 84px;
   }
 
   .map__line {
     display: none;
   }
 
+  /* The ring, with the first section of line dropping out of it beside the buttons. */
   .start {
+    position: relative;
     order: -1;
-    grid-template-columns: auto 1fr;
-    align-items: center;
+    grid-template-columns: var(--ring) minmax(0, 1fr);
+    gap: 20px;
+    align-items: start;
+    padding-bottom: 32px;
+  }
+
+  .start::before {
+    content: '';
+    position: absolute;
+    left: calc(var(--ring) / 2 - 5px);
+    top: calc(var(--ring) - 4px);
+    bottom: 0;
+    width: 10px;
+    background: var(--line-1);
   }
 
   .start__ring {
-    position: static;
-    width: clamp(96px, 28vw, 150px);
+    position: relative;
+    left: auto;
+    top: auto;
+    width: var(--ring);
     border-width: 6px;
   }
 
   .start__actions {
     margin-top: 0;
+    padding-top: 6px;
   }
 
   .map__stops {
@@ -616,41 +673,49 @@ a {
     width: auto;
     transform: none;
     text-align: left;
-    padding: 0 0 22px 40px;
+    padding: 0 0 24px calc(var(--ring) + 20px);
     font-size: 0.95rem;
   }
 
+  /* Each stop draws the section of line that leaves it, in the next stop's colour. */
   .map__stops li::before {
     content: '';
     position: absolute;
-    left: 7px;
+    left: calc(var(--ring) / 2 - 5px);
     top: 0;
     bottom: 0;
-    width: 8px;
+    width: 10px;
     background: var(--line);
   }
 
+  .map__stops li:last-child {
+    padding-bottom: 0;
+  }
+
   .map__stops li:last-child::before {
-    bottom: auto;
-    height: 12px;
+    display: none;
   }
 
   .map__dot {
     display: block;
     position: absolute;
-    left: 0;
-    top: 2px;
-    width: 22px;
-    height: 22px;
-    border: 5px solid var(--ink);
+    left: calc(var(--ring) / 2 - 13px);
+    top: 0;
+    width: 26px;
+    height: 26px;
+    border: 6px solid var(--ink);
     border-radius: 50%;
     background: var(--paper);
   }
-}
 
-@media (max-width: 480px) {
-  .start {
-    grid-template-columns: 1fr;
+  /* The line ends in a bar. */
+  .map__stops li[data-end='true'] .map__dot {
+    left: calc(var(--ring) / 2 - 22px);
+    width: 44px;
+    height: 12px;
+    border: 0;
+    border-radius: 0;
+    background: var(--ink);
   }
 }
 
@@ -723,22 +788,22 @@ a {
 }
 
 @media (max-width: 760px) {
-  .stop::before,
-  .stop__sign::before {
-    display: none;
+  .stop {
+    --rail: 44px;
+    --rail-x: calc(var(--gutter) + 11px);
   }
 
-  .stop__sign-in,
-  .stop__body {
-    padding-left: 0;
+  .stop::before,
+  .stop__sign::before {
+    width: 8px;
   }
 
   .stop__ring {
-    position: static;
-    width: 34px;
-    height: 34px;
-    border-width: 7px;
-    outline: 0;
+    width: 30px;
+    height: 30px;
+    border-width: 6px;
+    outline-width: 3px;
+    top: 0.1em;
   }
 }
 
@@ -898,9 +963,14 @@ a {
 }
 
 .reading__note {
-  font-family: 'Overpass Mono Variable', ui-monospace, monospace;
-  font-size: 0.82rem;
+  font-size: 0.9rem;
   color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+.reading__note--code {
+  font-family: 'Overpass Mono Variable', ui-monospace, monospace;
+  font-size: 0.84rem;
 }
 
 @media (max-width: 480px) {
@@ -1103,14 +1173,22 @@ a {
 /* Pass it on */
 .track {
   display: flex;
-  gap: 8px;
-  overflow-x: auto;
-  padding: 6px 4px 14px;
-  scrollbar-width: thin;
+  flex-wrap: wrap;
+  gap: 10px 8px;
+  padding: 6px 4px;
 }
 
 .track li {
   flex: none;
+}
+
+@media (max-width: 860px) {
+  .track {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 14px;
+    scrollbar-width: thin;
+  }
 }
 
 .track button {
@@ -1129,8 +1207,8 @@ a {
 }
 
 .track img {
-  width: 84px;
-  height: 84px;
+  width: 64px;
+  height: 64px;
   object-fit: cover;
   border-radius: 4px;
   border: 3px solid transparent;
@@ -1150,9 +1228,21 @@ a {
 }
 
 @media (max-width: 860px) {
-  /* Keep the button above the picture, so each pass can be watched as it lands. */
-  #passed .split:first-child .stack {
+  /* Button, then the picture it changes, then the numbers. */
+  #passed .stop__body > .split:first-child > .stack {
+    display: contents;
+  }
+
+  #passed .stop__body > .split:first-child .actions {
     order: -1;
+  }
+
+  #passed .stop__body > .split:first-child .readings {
+    order: 1;
+  }
+
+  #passed .stop__body > .split:first-child {
+    gap: 20px;
   }
 }
 
@@ -1177,52 +1267,49 @@ a {
   overflow: visible;
 }
 
-.chart__grid {
-  stroke: var(--rule);
-  stroke-width: 2;
+.chart__base {
+  stroke: var(--ink);
+  stroke-width: 3;
 }
 
 .chart__tick {
-  font-size: 16px;
-  fill: var(--ink-soft);
-  font-variant-numeric: tabular-nums;
-}
-
-.chart__frame {
-  fill: none;
-  stroke: var(--ink);
-  stroke-width: 3;
-  stroke-dasharray: 2 7;
-  stroke-linecap: round;
-}
-
-.chart__detail {
-  fill: none;
-  stroke: var(--line);
-  stroke-width: 5;
-  stroke-linejoin: round;
-  stroke-linecap: round;
-}
-
-.chart__frame-dot {
-  fill: var(--ink);
-}
-
-.chart__detail-dot {
-  fill: var(--paper);
-  stroke: var(--line);
-  stroke-width: 4;
-}
-
-.chart__label {
-  font-size: 19px;
+  font-size: 18px;
   font-weight: 650;
   fill: var(--ink);
   font-variant-numeric: tabular-nums;
 }
 
-.chart__label--strong {
-  font-weight: 850;
+.chart__frame,
+.chart__detail {
+  fill: none;
+  stroke-width: 9;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.chart__frame {
+  stroke: var(--ink);
+}
+
+.chart__detail {
+  stroke: var(--line);
+}
+
+.chart__ring {
+  fill: var(--paper);
+  stroke: var(--ink);
+  stroke-width: 4;
+}
+
+.chart__label {
+  font-size: 21px;
+  font-weight: 800;
+  fill: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.chart__label--detail {
+  fill: var(--line);
 }
 
 /* AI stop */
@@ -1313,7 +1400,7 @@ a {
 
 .terminus__in {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.3fr);
   gap: clamp(28px, 5vw, 72px);
   align-items: start;
 }
@@ -1335,10 +1422,10 @@ a {
   max-width: 34ch;
 }
 
+/* The ticket: the trip on the left, a tear-off stub with the two pictures on the right. */
 .ticket {
   display: grid;
-  gap: 22px;
-  padding: clamp(18px, 3vw, 32px);
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
   background: var(--paper);
   color: var(--ink);
   border-radius: 10px;
@@ -1348,28 +1435,71 @@ a {
   background: var(--line-5);
 }
 
-.ticket :focus-visible {
-  outline-color: var(--ink);
-}
-
-.ticket__pair {
+.ticket__main,
+.ticket__stub {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
+  gap: 18px;
+  align-content: start;
+  padding: clamp(18px, 2.6vw, 28px);
 }
 
-.ticket__pair figure {
+.ticket__stub {
+  border-left: 3px dashed var(--ink);
+}
+
+.ticket__ends {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  max-width: none;
+  font-weight: 780;
+  line-height: 1.2;
+}
+
+.ticket__ends span:first-child {
+  overflow-wrap: anywhere;
+}
+
+.ticket__ends span:last-child {
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* Five sections of line, a ring on each, and the bar at the end. */
+.ticket__route {
   display: grid;
-  gap: 6px;
-  font-size: 0.9rem;
-  font-weight: 700;
+  grid-template-columns: repeat(5, 1fr) 10px;
+  align-items: center;
+  height: 34px;
 }
 
-.ticket__pair img {
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-  border-radius: 4px;
+.ticket__route::after {
+  content: '';
+  height: 34px;
+  background: var(--ink);
+}
+
+.ticket__route span {
+  position: relative;
+  height: 10px;
+  background: var(--line);
+}
+
+.ticket__route span::after,
+.ticket__lines dt::before {
+  content: '';
+  width: 22px;
+  height: 22px;
+  border: 5px solid var(--ink);
+  border-radius: 50%;
+}
+
+.ticket__route span::after {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  background: var(--paper);
 }
 
 .ticket__lines {
@@ -1379,30 +1509,74 @@ a {
 
 .ticket__lines > div {
   display: grid;
-  grid-template-columns: 7.5rem minmax(0, 1fr);
-  gap: 4px 16px;
+  gap: 2px;
   padding: 12px 0 10px;
   border-top: 2px solid var(--ink);
 }
 
 .ticket__lines dt {
+  display: flex;
+  align-items: center;
+  gap: 10px;
   font-weight: 800;
 }
 
-.ticket__foot {
+.ticket__lines dt::before {
+  flex: none;
+  background: var(--line);
+}
+
+.ticket__lines dd {
+  padding-left: 32px;
+}
+
+.ticket__stub figure {
+  display: grid;
+  gap: 6px;
   font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.ticket__stub img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+.ticket__foot {
+  display: grid;
+  gap: 6px;
+  font-size: 0.84rem;
+  line-height: 1.35;
   color: var(--ink-soft);
+}
+
+.ticket__foot b {
+  font-family: 'Overpass Mono Variable', ui-monospace, monospace;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+@media (max-width: 1080px) {
+  .ticket {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ticket__stub {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border-left: 0;
+    border-top: 3px dashed var(--ink);
+  }
+
+  .ticket__foot {
+    grid-column: 1 / -1;
+  }
 }
 
 @media (max-width: 860px) {
   .terminus__in {
     grid-template-columns: minmax(0, 1fr);
-  }
-}
-
-@media (max-width: 480px) {
-  .ticket__lines > div {
-    grid-template-columns: 1fr;
   }
 }
 
@@ -1431,5 +1605,16 @@ a {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
     animation-delay: 0s !important;
+  }
+}
+
+/* The chart is drawn small on a phone, so its lettering is set larger to stay readable. */
+@media (max-width: 860px) {
+  .chart__tick {
+    font-size: 25px;
+  }
+
+  .chart__label {
+    font-size: 27px;
   }
 }

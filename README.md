@@ -60,4 +60,6 @@ Other commands: `npm test` (checks the measuring code), `npm run build`, `npm ru
 - Kate Crawford and Trevor Paglen, "Excavating AI" (2019)
 - Lev Manovich, *The Language of New Media* (2001)
 
+`public/samples/placeholder.jpg` is not a photograph. It is drawn by `scripts/make-placeholder-sample.mjs` (an SVG street scene rendered to JPEG), and its hidden data (Bologna, 14 July 2026, iPhone 15) is written in by the same script.
+
 Face reading uses the open-source `@vladmandic/face-api` models, served from this site.

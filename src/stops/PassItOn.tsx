@@ -5,42 +5,44 @@ import { useJourney } from '../journey'
 import { FULL_FRAME, formatBytes, percent, seededRandom, type Rect } from '../lib/metrics'
 import { MAX_PASSES, firstGeneration, passItOn, type Generation } from '../lib/passes'
 
-const CHART = { w: 640, h: 250, left: 8, right: 124, top: 16, bottom: 32 }
+const CHART = { w: 640, h: 270, left: 14, right: 150, top: 22, bottom: 44 }
 
+/** How much is left after each pass, drawn as two routes with a station every tenth pass. */
 function Chart({ generations }: { generations: Generation[] }) {
   const x = (i: number) => CHART.left + (i / MAX_PASSES) * (CHART.w - CHART.left - CHART.right)
   const y = (v: number) => CHART.top + (1 - v) * (CHART.h - CHART.top - CHART.bottom)
   const path = (pick: (g: Generation) => number) => generations.map((g, i) => `${i ? 'L' : 'M'}${x(g.index).toFixed(1)} ${y(pick(g)).toFixed(1)}`).join(' ')
   const last = generations[generations.length - 1]
+  const tenths = generations.filter((g) => g.index % 10 === 0 || g.index === last.index)
   const detailY = y(last.detailLeft)
   let frameY = y(last.frameLeft)
-  if (Math.abs(frameY - detailY) < 22) frameY = detailY + (frameY > detailY ? 22 : -22)
+  if (Math.abs(frameY - detailY) < 26) frameY = detailY + (frameY > detailY ? 26 : -26)
 
   return (
     <figure className="chart">
       <svg viewBox={`0 0 ${CHART.w} ${CHART.h}`} role="img" aria-label={`After ${last.index} passes, ${percent(last.detailLeft)} of the fine detail and ${percent(last.frameLeft)} of the frame are left.`}>
-        {[0, 0.5, 1].map((v) => (
-          <g key={v}>
-            <line x1={x(0)} x2={x(MAX_PASSES)} y1={y(v)} y2={y(v)} className="chart__grid" />
-          </g>
-        ))}
+        <line x1={x(0)} x2={x(MAX_PASSES)} y1={y(0)} y2={y(0)} className="chart__base" />
         {[0, 10, 20, 30, 40].map((i) => (
-          <text key={i} x={x(i)} y={CHART.h - 8} className="chart__tick" textAnchor={i === 0 ? 'start' : 'middle'}>
-            {i === 0 ? 'start' : `pass ${i}`}
+          <text key={i} x={x(i)} y={CHART.h - 10} className="chart__tick" textAnchor={i === 0 ? 'start' : 'middle'}>
+            {i === 0 ? 'Start' : `Pass ${i}`}
           </text>
         ))}
         <path d={path((g) => g.frameLeft)} className="chart__frame" />
         <path d={path((g) => g.detailLeft)} className="chart__detail" />
-        <circle cx={x(last.index)} cy={y(last.frameLeft)} r="5" className="chart__frame-dot" />
-        <circle cx={x(last.index)} cy={y(last.detailLeft)} r="5" className="chart__detail-dot" />
-        <text x={x(last.index) + 12} y={frameY + 6} className="chart__label">
-          frame {percent(last.frameLeft)}
+        {tenths.map((g) => (
+          <g key={g.index}>
+            <circle cx={x(g.index)} cy={y(g.frameLeft)} r="8" className="chart__ring" />
+            <circle cx={x(g.index)} cy={y(g.detailLeft)} r="8" className="chart__ring" />
+          </g>
+        ))}
+        <text x={x(last.index) + 18} y={frameY + 7} className="chart__label">
+          Frame {percent(last.frameLeft)}
         </text>
-        <text x={x(last.index) + 12} y={detailY + 6} className="chart__label chart__label--strong">
-          detail {percent(last.detailLeft)}
+        <text x={x(last.index) + 18} y={detailY + 7} className="chart__label chart__label--detail">
+          Detail {percent(last.detailLeft)}
         </text>
       </svg>
-      <figcaption>How much of your photo is left, pass by pass. The top of the chart is 100%.</figcaption>
+      <figcaption>How much of your photo is left after each pass. Both lines start at 100%.</figcaption>
     </figure>
   )
 }
@@ -60,6 +62,7 @@ export function PassItOn() {
   const [busy, setBusy] = useState(false)
   const [shown, setShown] = useState(0)
   const random = useRef(seededRandom(1))
+  const track = useRef<HTMLOListElement>(null)
   const run = useRef(0)
 
   const reset = useCallback(() => {
@@ -96,6 +99,12 @@ export function PassItOn() {
     [photo, busy, generations, note],
   )
 
+  // On a phone the trail scrolls sideways, so keep the newest copy in view.
+  useEffect(() => {
+    const el = track.current
+    if (el) el.scrollLeft = el.scrollWidth
+  }, [generations.length])
+
   const patch = useMemo(() => (photo ? centrePatch(photo.canvas.width, photo.canvas.height) : FULL_FRAME), [photo])
   if (!photo || generations.length === 0) return null
 
@@ -124,7 +133,7 @@ export function PassItOn() {
               {done ? 'End of the line' : busy ? 'Passing it on…' : 'Pass it on'}
             </button>
             <button className="button button--quiet" onClick={() => void pass(10)} disabled={busy || done}>
-              Pass it on 10 times
+              Do it 10 times
             </button>
             {last.index > 0 && (
               <button className="button button--quiet" onClick={reset}>
@@ -144,7 +153,7 @@ export function PassItOn() {
 
       {last.index > 0 && (
         <>
-          <ol className="track" aria-label="Every copy so far. Choose one to look at it.">
+          <ol className="track" ref={track} aria-label="Every copy so far. Choose one to look at it.">
             {generations.map((g) => (
               <li key={g.index}>
                 <button aria-pressed={g.index === view.index} onClick={() => setShown(g.index)} title={g.story}>

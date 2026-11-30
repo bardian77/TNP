@@ -89,6 +89,11 @@ export async function readHiddenData(file: Blob): Promise<HiddenData> {
   }
 }
 
+/** The place in words, the same wherever it is shown. */
+export function describePlace(where: { near: string; kilometres: number }): string {
+  return where.kilometres < 1 ? `in the centre of ${where.near}` : `${Math.round(where.kilometres)} km from the centre of ${where.near}`
+}
+
 export function formatCoordinates(latitude: number, longitude: number): string {
   const ns = latitude >= 0 ? 'N' : 'S'
   const ew = longitude >= 0 ? 'E' : 'W'
