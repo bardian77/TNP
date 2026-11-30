@@ -528,7 +528,6 @@ a {
 .start__ring {
   position: absolute;
   left: 12.5%;
-  top: calc(100cqw * 180 / 1200);
   top: 0;
   width: 15%;
   aspect-ratio: 1;
@@ -1396,6 +1395,10 @@ a {
 
 .terminus :focus-visible {
   outline-color: var(--line-5);
+}
+
+.terminus .ticket :focus-visible {
+  outline-color: var(--ink);
 }
 
 .terminus__in {

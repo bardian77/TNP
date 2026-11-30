@@ -1,0 +1,454 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-30T14:30:00Z",
+  "title": "Design System: Follow one photo",
+  "extensions": {
+    "colorMeta": {
+      "ground": {
+        "role": "neutral",
+        "displayName": "Enamel Ground",
+        "canonical": "oklch(0.965 0.008 240)",
+        "cssVariable": "--ground",
+        "tonalRamp": [
+          "oklch(0.15 0.004 240)",
+          "oklch(0.27 0.006 240)",
+          "oklch(0.39 0.008 240)",
+          "oklch(0.51 0.008 240)",
+          "oklch(0.63 0.008 240)",
+          "oklch(0.75 0.006 240)",
+          "oklch(0.87 0.004 240)",
+          "oklch(0.95 0.002 240)"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "canonical": "oklch(0.995 0.003 240)",
+        "cssVariable": "--paper",
+        "tonalRamp": [
+          "oklch(0.15 0.001 240)",
+          "oklch(0.27 0.002 240)",
+          "oklch(0.39 0.003 240)",
+          "oklch(0.51 0.003 240)",
+          "oklch(0.63 0.003 240)",
+          "oklch(0.75 0.002 240)",
+          "oklch(0.87 0.002 240)",
+          "oklch(0.95 0.001 240)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink (also line 6)",
+        "canonical": "oklch(0.22 0.04 268)",
+        "cssVariable": "--ink",
+        "tonalRamp": [
+          "oklch(0.15 0.018 268)",
+          "oklch(0.27 0.03 268)",
+          "oklch(0.39 0.038 268)",
+          "oklch(0.51 0.04 268)",
+          "oklch(0.63 0.04 268)",
+          "oklch(0.75 0.032 268)",
+          "oklch(0.87 0.02 268)",
+          "oklch(0.95 0.01 268)"
+        ]
+      },
+      "ink-soft": {
+        "role": "neutral",
+        "displayName": "Soft Ink",
+        "canonical": "oklch(0.4 0.04 266)",
+        "cssVariable": "--ink-soft",
+        "tonalRamp": [
+          "oklch(0.15 0.018 266)",
+          "oklch(0.27 0.03 266)",
+          "oklch(0.39 0.038 266)",
+          "oklch(0.51 0.04 266)",
+          "oklch(0.63 0.04 266)",
+          "oklch(0.75 0.032 266)",
+          "oklch(0.87 0.02 266)",
+          "oklch(0.95 0.01 266)"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Placeholder Grey",
+        "canonical": "oklch(0.86 0.016 250)",
+        "cssVariable": "--rule",
+        "tonalRamp": [
+          "oklch(0.15 0.007 250)",
+          "oklch(0.27 0.012 250)",
+          "oklch(0.39 0.015 250)",
+          "oklch(0.51 0.016 250)",
+          "oklch(0.63 0.016 250)",
+          "oklch(0.75 0.013 250)",
+          "oklch(0.87 0.008 250)",
+          "oklch(0.95 0.004 250)"
+        ]
+      },
+      "water": {
+        "role": "neutral",
+        "displayName": "Water",
+        "canonical": "oklch(0.925 0.02 235)",
+        "cssVariable": "--water",
+        "tonalRamp": [
+          "oklch(0.15 0.009 235)",
+          "oklch(0.27 0.015 235)",
+          "oklch(0.39 0.019 235)",
+          "oklch(0.51 0.02 235)",
+          "oklch(0.63 0.02 235)",
+          "oklch(0.75 0.016 235)",
+          "oklch(0.87 0.01 235)",
+          "oklch(0.95 0.005 235)"
+        ]
+      },
+      "line-1-cobalt": {
+        "role": "primary",
+        "displayName": "Cobalt, line 1",
+        "canonical": "oklch(0.47 0.2 264)",
+        "cssVariable": "--line-1",
+        "tonalRamp": [
+          "oklch(0.15 0.09 264)",
+          "oklch(0.27 0.15 264)",
+          "oklch(0.39 0.19 264)",
+          "oklch(0.51 0.2 264)",
+          "oklch(0.63 0.2 264)",
+          "oklch(0.75 0.16 264)",
+          "oklch(0.87 0.1 264)",
+          "oklch(0.95 0.05 264)"
+        ]
+      },
+      "line-2-vermilion": {
+        "role": "secondary",
+        "displayName": "Vermilion, line 2",
+        "canonical": "oklch(0.68 0.19 40)",
+        "cssVariable": "--line-2",
+        "tonalRamp": [
+          "oklch(0.15 0.086 40)",
+          "oklch(0.27 0.143 40)",
+          "oklch(0.39 0.18 40)",
+          "oklch(0.51 0.19 40)",
+          "oklch(0.63 0.19 40)",
+          "oklch(0.75 0.152 40)",
+          "oklch(0.87 0.095 40)",
+          "oklch(0.95 0.048 40)"
+        ]
+      },
+      "line-3-green": {
+        "role": "secondary",
+        "displayName": "Green, line 3",
+        "canonical": "oklch(0.5 0.13 158)",
+        "cssVariable": "--line-3",
+        "tonalRamp": [
+          "oklch(0.15 0.059 158)",
+          "oklch(0.27 0.098 158)",
+          "oklch(0.39 0.123 158)",
+          "oklch(0.51 0.13 158)",
+          "oklch(0.63 0.13 158)",
+          "oklch(0.75 0.104 158)",
+          "oklch(0.87 0.065 158)",
+          "oklch(0.95 0.033 158)"
+        ]
+      },
+      "line-4-magenta": {
+        "role": "secondary",
+        "displayName": "Magenta, line 4",
+        "canonical": "oklch(0.5 0.21 352)",
+        "cssVariable": "--line-4",
+        "tonalRamp": [
+          "oklch(0.15 0.095 352)",
+          "oklch(0.27 0.158 352)",
+          "oklch(0.39 0.199 352)",
+          "oklch(0.51 0.21 352)",
+          "oklch(0.63 0.21 352)",
+          "oklch(0.75 0.168 352)",
+          "oklch(0.87 0.105 352)",
+          "oklch(0.95 0.052 352)"
+        ]
+      },
+      "line-5-yellow": {
+        "role": "tertiary",
+        "displayName": "Signal Yellow, line 5",
+        "canonical": "oklch(0.87 0.17 96)",
+        "cssVariable": "--line-5",
+        "tonalRamp": [
+          "oklch(0.15 0.077 96)",
+          "oklch(0.27 0.128 96)",
+          "oklch(0.39 0.162 96)",
+          "oklch(0.51 0.17 96)",
+          "oklch(0.63 0.17 96)",
+          "oklch(0.75 0.136 96)",
+          "oklch(0.87 0.085 96)",
+          "oklch(0.95 0.043 96)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Site title on the opening map; the terminus heading one step smaller."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "The station name on each coloured sign. One per stop."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Sub-headings inside a stop and the legend of a choice group."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "The sentence under a station name and under the terminus heading."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Running text at an 18px base, max 68ch."
+      },
+      "reading": {
+        "displayName": "Reading",
+        "purpose": "The measured value in a ruled row; tabular figures."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Captions, reading labels and notes, asides, footer; soft ink."
+      },
+      "strip-label": {
+        "displayName": "Strip label",
+        "purpose": "Stop names under the strip map only; the smallest text in the system."
+      },
+      "code": {
+        "displayName": "Code",
+        "purpose": "Literal machine values: raw coordinates, the ticket number."
+      }
+    },
+    "shadows": [
+      {
+        "name": "keyline-ring",
+        "value": "0 0 0 2px var(--ink)",
+        "purpose": "Not elevation. A second ink keyline around yellow face boxes and numbered tags so they hold on any photograph. The system has no drop shadows."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "The one easing curve (--ease) for every transition and the route draw-in."
+      },
+      {
+        "name": "control",
+        "value": "0.18s",
+        "purpose": "Background, colour and press transform on buttons and choices."
+      },
+      {
+        "name": "ring",
+        "value": "0.3s",
+        "purpose": "Ring fill and scale on the strip map and the photo ring."
+      },
+      {
+        "name": "route-draw",
+        "value": "0.42s per section, staggered 0.16s after a 0.15s delay",
+        "purpose": "The opening map draws itself once on load, section by section. Skipped under reduced motion."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "transition and animation durations 0.01ms; smooth scroll off",
+        "purpose": "Applied globally under prefers-reduced-motion: reduce."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "reading-stack",
+        "value": "480px"
+      },
+      {
+        "name": "compact-rail",
+        "value": "760px"
+      },
+      {
+        "name": "single-column",
+        "value": "860px"
+      },
+      {
+        "name": "ticket-stack",
+        "value": "1080px"
+      }
+    ],
+    "lineWeights": [
+      {
+        "name": "strip",
+        "value": "6px"
+      },
+      {
+        "name": "list",
+        "value": "8px"
+      },
+      {
+        "name": "ticket-and-phone-map",
+        "value": "10px"
+      },
+      {
+        "name": "rail",
+        "value": "12px (8px at 760px and below)"
+      },
+      {
+        "name": "opening-map",
+        "value": "14 units of a 1200-unit field"
+      }
+    ],
+    "onLinePairs": {
+      "line-1": "paper",
+      "line-2": "ink",
+      "line-3": "paper",
+      "line-4": "paper",
+      "line-5": "ink",
+      "line-6": "paper"
+    }
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The main action at a stop: ink plate, paper text, cobalt on hover.",
+      "html": "<button class=\"ds-button\">Choose a photo</button>",
+      "css": ".ds-button { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0.55em 1.35em 0.45em; border: 2px solid var(--ink); border-radius: 8px; font: inherit; font-family: 'Overpass Variable', system-ui, sans-serif; font-weight: 750; line-height: 1.15; cursor: pointer; transition: background-color 0.18s var(--ease), color 0.18s var(--ease), transform 0.18s var(--ease); background: var(--ink); color: var(--paper); } .ds-button:hover { background: var(--line-1); border-color: var(--line-1); } .ds-button:active { transform: translateY(1px); } .ds-button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; } .ds-button:disabled { opacity: 0.55; cursor: default; }"
+    },
+    {
+      "name": "Quiet Button",
+      "kind": "button",
+      "refersTo": "button-quiet",
+      "description": "The second option beside a primary: ink outline that inverts on hover.",
+      "html": "<button class=\"ds-button-quiet\">Use the stand-in picture</button>",
+      "css": ".ds-button-quiet { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0.55em 1.35em 0.45em; border: 2px solid var(--ink); border-radius: 8px; font: inherit; font-family: 'Overpass Variable', system-ui, sans-serif; font-weight: 750; line-height: 1.15; cursor: pointer; transition: background-color 0.18s var(--ease), color 0.18s var(--ease), transform 0.18s var(--ease); background: transparent; color: var(--ink); } .ds-button-quiet:hover { background: var(--ink); color: var(--paper); } .ds-button-quiet:active { transform: translateY(1px); } .ds-button-quiet:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }"
+    },
+    {
+      "name": "Light and Ghost Buttons (on ink)",
+      "kind": "button",
+      "refersTo": "button-light",
+      "description": "The terminus pair: yellow plate for the action, paper outline for the way back. Only used on the ink band.",
+      "html": "<div class=\"ds-on-ink\"><button class=\"ds-button-light\">Save the ticket as a picture</button><button class=\"ds-button-ghost\">Back to the start</button></div>",
+      "css": ".ds-on-ink { display: flex; flex-wrap: wrap; gap: 12px; padding: 24px; background: var(--ink); } .ds-button-light { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0.55em 1.35em 0.45em; border: 2px solid var(--ink); border-radius: 8px; font: inherit; font-family: 'Overpass Variable', system-ui, sans-serif; font-weight: 750; line-height: 1.15; cursor: pointer; transition: background-color 0.18s var(--ease), color 0.18s var(--ease), transform 0.18s var(--ease); background: var(--line-5); border-color: var(--line-5); color: var(--ink); } .ds-button-light:hover { background: var(--paper); border-color: var(--paper); } .ds-button-ghost { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0.55em 1.35em 0.45em; border: 2px solid var(--ink); border-radius: 8px; font: inherit; font-family: 'Overpass Variable', system-ui, sans-serif; font-weight: 750; line-height: 1.15; cursor: pointer; transition: background-color 0.18s var(--ease), color 0.18s var(--ease), transform 0.18s var(--ease); background: transparent; border-color: var(--paper); color: var(--paper); } .ds-button-ghost:hover { background: var(--paper); color: var(--ink); } .ds-button-light:focus-visible, .ds-button-ghost:focus-visible { outline: 3px solid var(--line-5); outline-offset: 3px; }"
+    },
+    {
+      "name": "Platform Choice",
+      "kind": "chip",
+      "refersTo": "choice",
+      "description": "A radio group dressed as plates; the checked plate takes the stop's line colour and its paired text colour.",
+      "html": "<fieldset class=\"ds-choices\" style=\"--line: var(--line-2); --on-line: var(--on-line-2)\"><legend>Where do you post it?</legend><label class=\"ds-choice\"><input type=\"radio\" name=\"ds-platform\" checked><span>Instagram</span></label><label class=\"ds-choice\"><input type=\"radio\" name=\"ds-platform\"><span>WhatsApp</span></label><label class=\"ds-choice\"><input type=\"radio\" name=\"ds-platform\"><span>Email</span></label></fieldset>",
+      "css": ".ds-choices { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; border: 0; margin: 0; padding: 0; font-family: 'Overpass Variable', system-ui, sans-serif; color: var(--ink); } .ds-choices legend { float: left; margin-right: 8px; padding: 0; font-size: 1.45rem; font-weight: 750; line-height: 52px; } .ds-choice { position: relative; cursor: pointer; } .ds-choice input { position: absolute; inset: 0; opacity: 0; cursor: pointer; } .ds-choice span { display: inline-flex; align-items: center; min-height: 52px; padding: 0.5em 1.2em 0.4em; border: 2px solid var(--ink); border-radius: 8px; font-weight: 750; transition: background-color 0.18s var(--ease), color 0.18s var(--ease); } .ds-choice:hover span { background: var(--paper); } .ds-choice input:checked + span { background: var(--line); color: var(--on-line); } .ds-choice input:focus-visible + span { outline: 3px solid var(--ink); outline-offset: 3px; }"
+    },
+    {
+      "name": "Strip Map",
+      "kind": "nav",
+      "refersTo": "strip-map",
+      "description": "The sticky navigation: six rings on a line, each section in the colour of the stop it arrives at. Passed rings fill with their colour; the current ring is ink and larger.",
+      "html": "<nav class=\"ds-strip\"><a class=\"ds-strip-home\" href=\"#\">Follow one photo</a><ol class=\"ds-strip-line\"><li data-state=\"passed\" style=\"--line: var(--line-1)\"><a href=\"#\"><i></i><span>Hidden data</span></a></li><li data-state=\"here\" style=\"--line: var(--line-2)\"><a href=\"#\"><i></i><span>Upload</span></a></li><li style=\"--line: var(--line-3)\"><a href=\"#\"><i></i><span>Machine</span></a></li><li style=\"--line: var(--line-4)\"><a href=\"#\"><i></i><span>Passed along</span></a></li><li style=\"--line: var(--line-5)\"><a href=\"#\"><i></i><span>Redrawn</span></a></li><li style=\"--line: var(--line-6)\"><a href=\"#\"><i></i><span>Receipt</span></a></li></ol></nav>",
+      "css": ".ds-strip { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 24px; min-height: 64px; padding: 6px 16px; background: var(--ground); border-bottom: 2px solid var(--ink); font-family: 'Overpass Variable', system-ui, sans-serif; color: var(--ink); } .ds-strip-home { font-weight: 850; font-size: 1.05rem; letter-spacing: -0.01em; color: inherit; text-decoration: none; white-space: nowrap; } .ds-strip-line { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); max-width: 820px; width: 100%; justify-self: end; list-style: none; margin: 0; padding: 0; } .ds-strip-line li { position: relative; min-width: 0; } .ds-strip-line li::before { content: ''; position: absolute; top: 9px; left: -50%; width: 100%; height: 6px; background: var(--line); } .ds-strip-line li:first-child::before { left: 0; width: 50%; } .ds-strip-line a { position: relative; z-index: 1; display: grid; justify-items: center; gap: 4px; padding-block: 2px; text-decoration: none; color: var(--ink-soft); font-size: 0.72rem; font-weight: 600; line-height: 1.15; text-align: center; } .ds-strip-line i { width: 20px; height: 20px; border: 4px solid var(--ink); border-radius: 50%; background: var(--paper); transition: background-color 0.3s var(--ease), transform 0.3s var(--ease); } .ds-strip-line [data-state='passed'] i { background: var(--line); } .ds-strip-line [data-state='here'] i { background: var(--ink); transform: scale(1.25); } .ds-strip-line [data-state='here'] a { color: var(--ink); font-weight: 800; } .ds-strip-line a:hover span { text-decoration: underline; text-decoration-thickness: 2px; } .ds-strip-line a:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; border-radius: 4px; } .ds-strip-line span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%; }"
+    },
+    {
+      "name": "Station Sign",
+      "kind": "custom",
+      "refersTo": "station-sign",
+      "description": "The head of every stop: a full-bleed band in the stop's colour, the rail passing through it in the sign's text colour, and the stop ring on the rail.",
+      "html": "<section class=\"ds-stop\" style=\"--line: var(--line-1); --on-line: var(--on-line-1)\"><header class=\"ds-stop-sign\"><div class=\"ds-stop-in\"><span class=\"ds-stop-ring\"></span><h2>What’s hidden in the file</h2><p>A photo file carries a note you never see: where you stood, when, and what you were holding.</p></div></header><div class=\"ds-stop-body\"><p>What happens at this stop goes here, beside the rail.</p></div></section>",
+      "css": ".ds-stop { position: relative; font-family: 'Overpass Variable', system-ui, sans-serif; color: var(--ink); background: var(--ground); } .ds-stop::before, .ds-stop-sign::before { content: ''; position: absolute; left: 31px; top: 0; bottom: 0; width: 12px; background: var(--line); } .ds-stop-sign { position: relative; background: var(--line); color: var(--on-line); padding: 48px 16px 40px; } .ds-stop-sign::before { background: var(--on-line); } .ds-stop-in { position: relative; padding-left: 76px; display: grid; gap: 16px; } .ds-stop-ring { position: absolute; left: 0; top: -0.1em; width: 42px; height: 42px; box-sizing: border-box; border: 8px solid var(--ink); border-radius: 50%; background: var(--paper); outline: 4px solid var(--line); } .ds-stop-sign h2 { margin: 0; font-size: clamp(2.1rem, 5.4vw, 4rem); font-weight: 860; letter-spacing: -0.03em; line-height: 0.98; text-wrap: balance; } .ds-stop-sign p { margin: 0; font-size: 1.2rem; line-height: 1.4; max-width: 58ch; } .ds-stop-body { position: relative; padding: 36px 16px 56px 92px; } .ds-stop-body p { margin: 0; }"
+    },
+    {
+      "name": "Readings",
+      "kind": "custom",
+      "refersTo": "",
+      "description": "Measured values set like a departure board: 2px ink rules, soft label left, heavy tabular value right, optional note beneath.",
+      "html": "<dl class=\"ds-readings\"><div class=\"ds-reading\"><dt>File size</dt><dd><span class=\"ds-reading-value\">1.0 MB → 100 KB</span><span class=\"ds-reading-note\">An estimate, not a measurement.</span></dd></div><div class=\"ds-reading\"><dt>Where</dt><dd><span class=\"ds-reading-value\">In the centre of a city</span><span class=\"ds-reading-note ds-reading-code\">44.4938, 11.3426</span></dd></div></dl>",
+      "css": ".ds-readings { display: grid; margin: 0; border-bottom: 2px solid var(--ink); font-family: 'Overpass Variable', system-ui, sans-serif; color: var(--ink); } .ds-reading { display: grid; grid-template-columns: minmax(7.5rem, 0.7fr) minmax(0, 1.6fr); gap: 4px 20px; padding: 12px 0 10px; border-top: 2px solid var(--ink); } .ds-reading dt { font-size: 0.92rem; font-weight: 650; color: var(--ink-soft); padding-top: 0.3em; } .ds-reading dd { display: grid; gap: 2px; margin: 0; } .ds-reading-value { font-size: 1.3rem; font-weight: 780; line-height: 1.2; font-variant-numeric: tabular-nums; } .ds-reading-note { font-size: 0.9rem; color: var(--ink-soft); font-variant-numeric: tabular-nums; } .ds-reading-code { font-family: 'Overpass Mono Variable', ui-monospace, monospace; font-size: 0.84rem; }"
+    },
+    {
+      "name": "Notice",
+      "kind": "card",
+      "refersTo": "notice",
+      "description": "The only boxed container: paper with a 3px ink border, or yellow for the 'how it works' variant.",
+      "html": "<div class=\"ds-notices\"><div class=\"ds-notice\"><strong>No hidden note in this file.</strong><span>Many phones remove it before a website sees the picture.</span></div><div class=\"ds-notice ds-notice-works\"><strong>This stop is not open yet.</strong><span>Your photo was not sent to any AI.</span></div></div>",
+      "css": ".ds-notices { display: grid; gap: 18px; font-family: 'Overpass Variable', system-ui, sans-serif; color: var(--ink); } .ds-notice { display: grid; gap: 12px; padding: 24px; background: var(--paper); border: 3px solid var(--ink); border-radius: 8px; } .ds-notice strong { font-size: 1.45rem; font-weight: 750; line-height: 1.2; } .ds-notice-works { background: var(--line-5); }"
+    },
+    {
+      "name": "Ticket",
+      "kind": "custom",
+      "refersTo": "ticket",
+      "description": "The receipt at the terminus: a paper plate with the route in miniature, one ruled row per stop led by a ring in that stop's colour, and a tear-off stub behind a dashed perforation.",
+      "html": "<div class=\"ds-ticket\"><div class=\"ds-ticket-main\"><p class=\"ds-ticket-ends\"><span>Boarded: photo.jpg</span><span>End of the line</span></p><div class=\"ds-ticket-route\"><span style=\"--line: var(--line-1)\"></span><span style=\"--line: var(--line-2)\"></span><span style=\"--line: var(--line-3)\"></span><span style=\"--line: var(--line-4)\"></span><span style=\"--line: var(--line-5)\"></span></div><dl class=\"ds-ticket-lines\"><div style=\"--line: var(--line-1)\"><dt>Hidden data</dt><dd>The file’s hidden note gave away where you stood.</dd></div><div style=\"--line: var(--line-2)\"><dt>Upload</dt><dd>86% of the fine detail survived.</dd></div></dl></div><div class=\"ds-ticket-stub\"><p class=\"ds-ticket-foot\"><span>Ticket no. <b>0063 6B3B AB19 3D2D</b></span><span>Made on your device. Nothing was uploaded.</span></p></div></div>",
+      "css": ".ds-ticket { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); background: var(--paper); color: var(--ink); border-radius: 10px; font-family: 'Overpass Variable', system-ui, sans-serif; } .ds-ticket-main, .ds-ticket-stub { display: grid; gap: 18px; align-content: start; padding: 24px; } .ds-ticket-stub { border-left: 3px dashed var(--ink); } .ds-ticket-ends { display: flex; justify-content: space-between; gap: 16px; margin: 0; font-weight: 780; line-height: 1.2; } .ds-ticket-route { display: grid; grid-template-columns: repeat(5, 1fr) 10px; align-items: center; height: 34px; } .ds-ticket-route::after { content: ''; height: 34px; background: var(--ink); } .ds-ticket-route span { position: relative; height: 10px; background: var(--line); } .ds-ticket-route span::after, .ds-ticket-lines dt::before { content: ''; box-sizing: border-box; width: 22px; height: 22px; border: 5px solid var(--ink); border-radius: 50%; } .ds-ticket-route span::after { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); background: var(--paper); } .ds-ticket-lines { display: grid; margin: 0; border-bottom: 2px solid var(--ink); } .ds-ticket-lines > div { display: grid; gap: 2px; padding: 12px 0 10px; border-top: 2px solid var(--ink); } .ds-ticket-lines dt { display: flex; align-items: center; gap: 10px; font-weight: 800; } .ds-ticket-lines dt::before { flex: none; background: var(--line); } .ds-ticket-lines dd { margin: 0; padding-left: 32px; } .ds-ticket-foot { display: grid; gap: 6px; margin: 0; font-size: 0.84rem; line-height: 1.35; color: var(--ink-soft); } .ds-ticket-foot b { font-family: 'Overpass Mono Variable', ui-monospace, monospace; font-weight: 600; white-space: nowrap; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Line Map",
+    "overview": "The whole site is one transit line. A photograph boards at a large ring, rides five stations, and ends at a terminus where it is handed a ticket. Everything on screen is either the line itself (thick flat strokes, rings, a bar at the end), a station sign (a full-width band in that stop's colour with a heavy name on it), or a reading taken at that station (ruled rows, like a departure board). The system has no second idea; a new screen is a new station on the same line.\n\nThe material is enamel signage: flat colour, heavy ink keylines, no gradients, no shadows, no texture. The ground is a cool near-white and almost everything is drawn in one deep navy ink. Six line colours exist, one per stop, and colour only ever means \"which stop you are at\". Type is a single road-signage family set heavy for names and regular for reading. The visitor's own photograph is the only image, so the interface stays flat and quiet around it.\n\nDensity is generous and legible from the back of a classroom: an 18px base, 52px controls, wide ruled rows. On a phone the same line turns vertical and runs down the left edge of every stop.",
+    "keyCharacteristics": [
+      "One route, drawn three times at three scales: the opening map, the sticky strip map, and the rail down each stop.",
+      "Six line colours, one per stop, each owning a full-bleed station sign.",
+      "Stations are paper-filled rings with heavy ink borders; the end of the line is an ink bar.",
+      "One typeface (Overpass) at signage weights, plus its mono for codes.",
+      "Flat throughout: 2px and 3px ink keylines do the work shadows would do.",
+      "Readings are ruled rows with tabular figures, never cards."
+    ],
+    "rules": [
+      {
+        "name": "The One Stop, One Colour Rule",
+        "body": "A line colour means a position on the route and nothing else. Each stop sets a local `--line` and `--on-line`; everything inside that stop that needs colour (sign, rail, selected choice, chart series, selected thumbnail) takes it from there. Never pick a line colour for a component because it looks good.",
+        "section": "colors"
+      },
+      {
+        "name": "The Paired Ink Rule",
+        "body": "Every line colour has a fixed text partner: paper on cobalt, green, magenta and ink; ink on vermilion and yellow. Use the pair, never the other one (paper on vermilion is about 3:1 and fails for body text).",
+        "section": "colors"
+      },
+      {
+        "name": "The Yellow And Vermilion Are Not Text Rule",
+        "body": "On the ground, yellow (about 1.3:1) and vermilion (about 2.8:1) are route colour only, always beside an ink-bordered ring and a written stop name. Cobalt, green and magenta clear 4.5:1 on the ground and may colour a short label, as the chart does at stop 4.",
+        "section": "colors"
+      },
+      {
+        "name": "The Sentence Case Rule",
+        "body": "All signage is sentence case at natural tracking. Nothing in the build is uppercased or letter-spaced out; hierarchy comes from weight and size. Large sizes are tracked in (-0.03em to -0.035em), small sizes are left alone.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tabular Rule",
+        "body": "Any number a visitor compares (readings, notes, chart ticks and labels, pass counters under thumbnails) sets `font-variant-numeric: tabular-nums`.",
+        "section": "typography"
+      },
+      {
+        "name": "The Mono Means Literal Rule",
+        "body": "Mono is for a value copied from the machine verbatim. It is never a label style.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat Enamel Rule",
+        "body": "If something needs to stand off the ground, give it an ink border or a paper fill. Nothing floats.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Double Keyline Rule",
+        "body": "A mark that must sit on top of a photograph is yellow with a 2px ink ring outside it, so it survives both light and dark pictures.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do treat any new section as a station: give it a line colour through `--line` and `--on-line`, a full-bleed sign, a ring on the rail, and ruled readings.",
+      "Do draw stations as paper-filled circles with an ink border about one fifth of the diameter, and end a line with a square ink bar.",
+      "Do keep every keyline ink: 2px for rules and controls, 3px for boxed containers.",
+      "Do set names heavy (750 to 880) and reading text regular (400), in sentence case.",
+      "Do use the fixed text partner for each line colour: paper on cobalt, green, magenta and ink; ink on vermilion and yellow.",
+      "Do keep controls at 52px minimum height and strip targets at 44px on phones.",
+      "Do set compared numbers in tabular figures and say every charted value in words as well.",
+      "Do use yellow as the one highlighter: selection, marks on a photograph, focus on ink, the terminus action.",
+      "Do honour reduced motion: the route appears already drawn."
+    ],
+    "donts": [
+      "Don't add drop shadows, blurs, gradients or translucent overlays; the system is flat and the only box-shadow is a zero-offset 2px ink ring.",
+      "Don't use a line colour outside its own stop for decoration, or introduce a seventh colour.",
+      "Don't set text in yellow or vermilion on the ground or on paper, or paper text on vermilion or yellow.",
+      "Don't wrap readings in cards or tinted panels; they are ruled rows on the ground.",
+      "Don't round corners past 10px or make pill-shaped controls; circles are reserved for stations and their tags.",
+      "Don't bring in a second typeface, or use the mono for anything that is not a literal machine value.",
+      "Don't use dashed strokes as ornament; dashed means torn off or missing.",
+      "Don't frame or decorate the visitor's photograph beyond a 4px corner; marks placed on it are yellow with an ink ring."
+    ]
+  }
+}

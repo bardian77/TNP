@@ -47,7 +47,7 @@ export function Machine() {
       lead="Before a single person sees your post, software has already looked at it. It is searching for faces, checking it against pictures it has seen before, and sorting it into categories."
     >
       <div className="split">
-        <figure className="plate plate--read">
+        <figure className="plate">
           <div className="plate__frame">
             <img src={photo.preview} alt="Your photo with a box drawn around each face the software found" />
             {faces.map((f, i) => (

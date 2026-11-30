@@ -102,7 +102,7 @@ export function Board() {
           ))}
         </ol>
 
-        <div className="start" data-filled={Boolean(photo)}>
+        <div className="start">
           <div className="start__ring">
             {photo ? (
               <img src={photo.preview} alt="The photo you put on the line" />
