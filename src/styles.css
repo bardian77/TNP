@@ -1602,3 +1602,31 @@ a {
     font-size: 27px;
   }
 }
+
+/* The real street map, shown only when asked for. */
+.streetmap {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  border: 3px solid var(--ink);
+  border-radius: 8px;
+  background: var(--water);
+  font-family: inherit;
+  z-index: 0;
+}
+
+.streetmap__pin {
+  border: 7px solid var(--line-1);
+  border-radius: 50%;
+  background: var(--paper);
+  box-shadow: 0 0 0 3px var(--ink);
+}
+
+.streetmap .leaflet-bar a {
+  color: var(--ink);
+  font-weight: 800;
+}
+
+.streetmap .leaflet-control-attribution {
+  font-family: inherit;
+  font-size: 0.7rem;
+}

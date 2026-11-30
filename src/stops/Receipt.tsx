@@ -28,7 +28,7 @@ export function Receipt() {
         h.count === 0
           ? 'The file carried no hidden note.'
           : known.length
-            ? `The file’s hidden note gave away ${LIST.format(known)}.`
+            ? `The file’s hidden note gave away ${LIST.format(known)}.${findings.mapAsked ? ' You then showed that spot to a map company.' : ''}`
             : 'The file carried a hidden note, with nothing in it about where or when.',
     })
 
@@ -74,7 +74,11 @@ export function Receipt() {
   const last = findings.lastPass
   const serial = photo.fingerprint.toUpperCase().replace(/(.{4})(?=.)/g, '$1 ')
   const standIn = photo.isSample ? 'This trip used the stand-in picture. Its hidden note is made up.' : null
-  const madeHere = findings.redrawn ? 'Made on this computer. Nothing went onto the internet.' : 'Made on your device. Nothing was uploaded.'
+  const madeHere = findings.mapAsked
+    ? 'Made on your device. Your photo was not uploaded. A map company was asked about its location.'
+    : findings.redrawn
+      ? 'Made on this computer. Nothing went onto the internet.'
+      : 'Made on your device. Nothing was uploaded.'
   const arrived = last ? `Arrived after ${last.index} ${last.index === 1 ? 'pass' : 'passes'}` : 'Arrived, not passed on'
 
   /** Draws the same receipt as a picture file. */

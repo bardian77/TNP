@@ -44,7 +44,7 @@ The assessment criteria reward experimentation, iteration, appropriate technique
 
 ## Capabilities and Constraints
 
-- All processing of the visitor's photo happens in the browser. No request may carry the photo or its coordinates.
+- All processing of the visitor's photo happens in the browser. No request may carry the photo. The location is sent nowhere unless the visitor presses the button for the real street map, which asks OpenStreetMap for map pictures of that area.
 - Sample photos are offered because many phones strip hidden data before a website sees the file.
 - Stop 2 uses re-encoding recipes. Until the author's real upload test is done, these are published estimates and must be labelled as such.
 - Stop 5 shows pre-run results stored in the repo, made with open-source models. No API key is involved.

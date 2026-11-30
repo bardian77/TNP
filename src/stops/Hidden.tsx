@@ -1,4 +1,6 @@
 import { Reading, Station } from '../components/Station'
+import { useEffect, useState } from 'react'
+import { StreetMap } from '../components/StreetMap'
 import { WorldMap } from '../components/WorldMap'
 import { useJourney } from '../journey'
 import { describePlace, formatCoordinates } from '../lib/hidden'
@@ -7,7 +9,12 @@ import { formatBytes } from '../lib/metrics'
 const WHEN = new Intl.DateTimeFormat('en-GB', { dateStyle: 'full', timeStyle: 'short' })
 
 export function Hidden() {
-  const { photo } = useJourney()
+  const { photo, note } = useJourney()
+  const [streets, setStreets] = useState(false)
+
+  // A new photo goes back to the private outline map.
+  useEffect(() => setStreets(false), [photo])
+
   if (!photo) return null
   const { hidden } = photo
   const empty = hidden.count === 0
@@ -69,17 +76,46 @@ export function Hidden() {
 
       {hidden.where && (
         <div className="split split--map">
-          <WorldMap
-            latitude={hidden.where.latitude}
-            longitude={hidden.where.longitude}
-            label={`Map with a marker ${place}`}
-          />
+          {streets ? (
+            <StreetMap latitude={hidden.where.latitude} longitude={hidden.where.longitude} label={`Street map centred ${place}. Use the plus and minus buttons to zoom.`} />
+          ) : (
+            <WorldMap latitude={hidden.where.latitude} longitude={hidden.where.longitude} label={`Map with a marker ${place}`} />
+          )}
           <div className="stack">
             <h3>The file knows where you were standing</h3>
-            <p>
-              Phones save the location to within a few metres. Posted from home, that is your address. This map was drawn on your
-              device from an outline stored in the page, so the location went nowhere.
-            </p>
+            <p>Phones save the location to within a few metres. Posted from home, that is your address.</p>
+            {streets ? (
+              <>
+                <p>
+                  This is a real map. To draw it, your browser asked OpenStreetMap for pictures of this neighbourhood, so a map
+                  company now knows that someone looked at this spot. Your photo was not sent.
+                </p>
+                <div className="actions">
+                  <button className="button button--quiet" onClick={() => setStreets(false)}>
+                    Back to the private map
+                  </button>
+                </div>
+              </>
+            ) : (
+              <>
+                <p>
+                  This outline was drawn on your device from a map stored in the page, so the location went nowhere. A real street
+                  map can show the exact spot, but your browser has to ask a map company for it, which tells them roughly where
+                  this photo was taken.
+                </p>
+                <div className="actions">
+                  <button
+                    className="button"
+                    onClick={() => {
+                      setStreets(true)
+                      note({ mapAsked: true })
+                    }}
+                  >
+                    Show the exact spot on a real map
+                  </button>
+                </div>
+              </>
+            )}
           </div>
         </div>
       )}

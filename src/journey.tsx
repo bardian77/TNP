@@ -36,9 +36,11 @@ export interface Findings {
   lastPass: Generation | null
   /** Set when the photo was redrawn live by the program on this computer. */
   redrawn: { rounds: number; lastWords: string } | null
+  /** True once the visitor asked for the real street map, which tells a map service the area. */
+  mapAsked: boolean
 }
 
-const EMPTY: Findings = { uploads: [], chosenUpload: 'instagram', faces: null, lastPass: null, redrawn: null }
+const EMPTY: Findings = { uploads: [], chosenUpload: 'instagram', faces: null, lastPass: null, redrawn: null, mapAsked: false }
 
 interface Journey {
   photo: Photo | null
