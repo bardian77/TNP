@@ -9,3 +9,5 @@ dist
 .impeccable/mocks
 .impeccable/review
 .impeccable/config.local.json
+.venv
+__pycache__

@@ -64,9 +64,9 @@ Other commands: `npm test` (checks the measuring code), `npm run build`, `npm ru
 
 ### Stop 5: the AI loop
 
-Stop 5 uses two free open-source models with no API key: `Salesforce/blip-image-captioning-large` writes the description and `stabilityai/sd-turbo` (a fast Stable Diffusion, non-commercial research licence) draws from it. Install the libraries once with `pip install -r scripts/requirements-ai.txt`; the models (about 6 GB) download on first use.
+Stop 5 uses two free open-source models with no API key: `Salesforce/blip-image-captioning-large` writes the description and `stabilityai/sd-turbo` (a fast Stable Diffusion, non-commercial research licence) draws from it. Install the libraries once with `npm run setup-ai`, which makes a private Python folder (`.venv`) inside the project so nothing is installed system-wide. The models (about 6 GB) download on first use.
 
-- **On the public site** it shows chains made ahead of time. To add one: `python scripts/ai-telephone.py <photo> "<title>" --rounds 6`.
+- **On the public site** it shows chains made ahead of time. To add one: `.venv/bin/python scripts/ai-telephone.py <photo> "<title>" --rounds 6`.
 - **On your own computer** it can redraw whatever photo is loaded, live. Run `npm run live`, wait for "Ready", and open http://127.0.0.1:8765 on the same computer. Stop 5 then shows a "Redraw my photo" button. The photo is handed to the program on that machine and goes nowhere else. The program listens only on that computer, answers only pages opened on it, and saves nothing.
 
 Face reading uses the open-source `@vladmandic/face-api` models, served from this site.

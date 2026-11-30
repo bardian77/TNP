@@ -10,7 +10,8 @@
     "test": "vitest run",
     "samples": "node scripts/make-placeholder-sample.mjs",
     "measure": "node scripts/measure-uploads.mjs",
-    "live": "npm run build && python scripts/ai-server.py"
+    "live": "npm run build && if [ -x .venv/bin/python ]; then .venv/bin/python scripts/ai-server.py; else python3 scripts/ai-server.py; fi",
+    "setup-ai": "python3 -m venv .venv && .venv/bin/python -m pip install --upgrade pip && .venv/bin/python -m pip install -r scripts/requirements-ai.txt"
   },
   "dependencies": {
     "@fontsource-variable/overpass": "^5.3.0",
