@@ -60,7 +60,7 @@ export function Receipt() {
         : 'You did not pass it on.',
     })
 
-    out.push({ stop: STOPS[4].short, what: 'Not open yet. Your photo was not sent to any AI.' })
+    out.push({ stop: STOPS[4].short, what: 'Your photo was not sent to any AI. This stop shows chains made ahead of time.' })
     return out
   }, [photo, findings])
 

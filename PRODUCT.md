@@ -36,7 +36,7 @@ Five stops, in order:
 2. You upload it (what Instagram, WhatsApp, X and others do to it).
 3. A machine looks at it (what computer vision reads off it).
 4. It gets passed along (the telephone game: screenshots, crops, re-uploads, up to 40 passes).
-5. AI describes it and redraws it (pre-run chains made with the Grok API).
+5. AI describes it and redraws it (pre-run chains made with free open-source models).
 
 Then the receipt.
 
@@ -47,7 +47,7 @@ The assessment criteria reward experimentation, iteration, appropriate technique
 - All processing of the visitor's photo happens in the browser. No request may carry the photo or its coordinates.
 - Sample photos are offered because many phones strip hidden data before a website sees the file.
 - Stop 2 uses re-encoding recipes. Until the author's real upload test is done, these are published estimates and must be labelled as such.
-- Stop 5 shows pre-run results stored in the repo. No API key ships in the site.
+- Stop 5 shows pre-run results stored in the repo, made with open-source models. No API key is involved.
 - Plain language throughout. No jargon without a one-line explanation.
 - Undecided: the author's own sample photographs and the real upload-test results are not supplied yet.
 
@@ -59,7 +59,7 @@ Working title: "Follow one photo". No existing identity, logo or palette.
 
 - No sample photographs from the author yet. Placeholder samples must be labelled as placeholders.
 - No real platform measurements yet. Do not present estimated recipes as measured results.
-- No AI chains yet (needs the Grok key and the author's photos).
+- One AI chain, made from the stand-in picture. Chains from the author's photos are still to come.
 
 ## Product Principles
 

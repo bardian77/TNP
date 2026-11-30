@@ -1,1 +1,45 @@
-[]
+[
+  {
+    "title": "The stand-in picture",
+    "start": "./ai/placeholder-0.jpg",
+    "rounds": [
+      {
+        "image": "./ai/placeholder-1.jpg",
+        "words": "Illustration of a group of people standing in front of a row of tall buildings."
+      },
+      {
+        "image": "./ai/placeholder-2.jpg",
+        "words": "Illustration of a group of people standing in a line in front of tall buildings."
+      },
+      {
+        "image": "./ai/placeholder-3.jpg",
+        "words": "Illustration of a group of people standing in a line in front of tall buildings."
+      },
+      {
+        "image": "./ai/placeholder-4.jpg",
+        "words": "Illustration of a group of people standing in a line in front of tall buildings."
+      },
+      {
+        "image": "./ai/placeholder-5.jpg",
+        "words": "Illustration of a group of people standing in a line in front of tall buildings."
+      },
+      {
+        "image": "./ai/placeholder-6.jpg",
+        "words": "Illustration of a group of people standing in front of a cityscape."
+      }
+    ],
+    "models": {
+      "describe": "Salesforce/blip-image-captioning-large",
+      "draw": "stabilityai/sd-turbo"
+    },
+    "settings": {
+      "seed": 1,
+      "steps": 2,
+      "size": [
+        640,
+        448
+      ]
+    },
+    "ranAt": "2026-11-30T14:52:59+00:00"
+  }
+]

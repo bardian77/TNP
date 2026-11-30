@@ -9,9 +9,10 @@ interface Chain {
   title: string
   start: string
   rounds: Round[]
+  models?: { describe: string; draw: string }
 }
 
-/** Chains are made ahead of time by scripts/ai-telephone.mjs and stored with the site. */
+/** Chains are made ahead of time by scripts/ai-telephone.py and stored with the site. */
 export function Redraw() {
   const [chains, setChains] = useState<Chain[] | null>(null)
 
@@ -31,15 +32,23 @@ export function Redraw() {
         chains.map((chain) => (
           <article key={chain.title} className="chain">
             <h3>{chain.title}</h3>
+            <p className="aside">
+              Made ahead of time, not with your photo: this is the one stop where a picture would have to leave your device.
+              {chain.models && ` Described by ${chain.models.describe} and drawn by ${chain.models.draw}, both free open-source models.`}
+            </p>
             <ol className="chain__rounds">
               <li>
                 <img src={chain.start} alt={`${chain.title}: the photograph the chain started from`} />
-                <p>The photograph.</p>
+                <p>
+                  <strong>The picture that went in.</strong>
+                </p>
               </li>
               {chain.rounds.map((round, i) => (
                 <li key={i}>
-                  <img src={round.image} alt={`Round ${i + 1}: a picture drawn from the description that follows`} />
-                  <p>“{round.words}”</p>
+                  <img src={round.image} alt={`Round ${i + 1}: a picture drawn from the words beneath it`} />
+                  <p>
+                    <strong>Round {i + 1}.</strong> “{round.words}”
+                  </p>
                 </li>
               ))}
             </ol>

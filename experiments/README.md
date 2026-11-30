@@ -14,4 +14,6 @@ The script writes `uploads/results.json` and prints a table: file size, pixel si
 
 ## AI telephone (`../public/ai/`)
 
-`npm run ai -- <photo> "<title>" 6` runs six rounds of describe-then-redraw with the Grok API and adds the chain to stop 5. It needs `XAI_API_KEY` (see `.env.example`). Not run yet.
+`python scripts/ai-telephone.py <photo> "<title>" --rounds 6` runs six rounds of describe-then-redraw with two free open-source models and adds the chain to stop 5. No API key is needed. Install the libraries first with `pip install -r scripts/requirements-ai.txt`; the models (a few GB) download on the first run. Each round takes about 20 seconds on an ordinary processor.
+
+The same seed gives the same chain, so a run can be repeated.

@@ -1361,7 +1361,7 @@ a {
 
 .chain__rounds {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
   gap: 20px;
 }
 
@@ -1374,8 +1374,7 @@ a {
 
 .chain__rounds img {
   width: 100%;
-  aspect-ratio: 1;
-  object-fit: cover;
+  height: auto;
   border-radius: 4px;
 }
 

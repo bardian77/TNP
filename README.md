@@ -25,7 +25,7 @@ It ends with a receipt: what was lost, and what was learned about you.
 | Stops 1 to 4 and the receipt | Working |
 | Sample picture | A drawn stand-in with made-up hidden data, until real photographs are added |
 | Stop 2 settings | Estimates from published reports, until the upload test is run (`experiments/README.md`) |
-| Stop 5 | Not run yet. Needs the photographs and a Grok API key |
+| Stop 5 | Working, with one chain made from the stand-in picture. Needs the real photographs |
 
 ## Run it
 
@@ -37,7 +37,7 @@ npm install
 npm run dev
 ```
 
-Other commands: `npm test` (checks the measuring code), `npm run build`, `npm run measure` (the upload test), `npm run ai` (the AI loop), `npm run samples` (re-makes the stand-in picture).
+Other commands: `npm test` (checks the measuring code), `npm run build`, `npm run measure` (the upload test), `npm run samples` (re-makes the stand-in picture).
 
 ## How it is put together
 
@@ -61,5 +61,7 @@ Other commands: `npm test` (checks the measuring code), `npm run build`, `npm ru
 - Lev Manovich, *The Language of New Media* (2001)
 
 `public/samples/placeholder.jpg` is not a photograph. It is drawn by `scripts/make-placeholder-sample.mjs` (an SVG street scene rendered to JPEG), and its hidden data (Bologna, 14 July 2026, iPhone 15) is written in by the same script.
+
+The AI loop at stop 5 uses two free open-source models run locally, with no API key: `Salesforce/blip-image-captioning-large` writes the description and `stabilityai/sd-turbo` (a fast Stable Diffusion, non-commercial research licence) draws from it. To add a chain: `pip install -r scripts/requirements-ai.txt`, then `python scripts/ai-telephone.py <photo> "<title>" --rounds 6`.
 
 Face reading uses the open-source `@vladmandic/face-api` models, served from this site.

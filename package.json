@@ -9,8 +9,7 @@
     "preview": "vite preview",
     "test": "vitest run",
     "samples": "node scripts/make-placeholder-sample.mjs",
-    "measure": "node scripts/measure-uploads.mjs",
-    "ai": "node --env-file-if-exists=.env scripts/ai-telephone.mjs"
+    "measure": "node scripts/measure-uploads.mjs"
   },
   "dependencies": {
     "@fontsource-variable/overpass": "^5.3.0",
