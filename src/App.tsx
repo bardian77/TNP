@@ -34,18 +34,6 @@ export function App() {
         <Board />
         <Route />
       </main>
-      <footer className="foot">
-        <div className="wrap">
-          <p>
-            <strong>Follow one photo</strong> is an Experimentation Portfolio for The Networked Photograph (5IMAG022W), University of
-            Westminster, 2026–27.
-          </p>
-          <p>
-            It draws on Hito Steyerl’s “In Defense of the Poor Image” and “Mean Images”, Trevor Paglen’s “Invisible Images”, and Kate
-            Crawford and Trevor Paglen’s “Excavating AI”.
-          </p>
-        </div>
-      </footer>
     </JourneyProvider>
   )
 }

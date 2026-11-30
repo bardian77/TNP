@@ -1583,24 +1583,6 @@ a {
   }
 }
 
-/* ---------- Footer ---------- */
-
-.foot {
-  padding: 40px 0 56px;
-  font-size: 0.9rem;
-  color: var(--ink-soft);
-  border-top: 2px solid var(--ink);
-}
-
-.foot .wrap {
-  display: grid;
-  gap: 8px;
-}
-
-.foot strong {
-  color: var(--ink);
-}
-
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
