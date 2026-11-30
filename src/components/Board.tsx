@@ -92,6 +92,7 @@ export function Board() {
                 ['--x' as string]: `${(STATIONS[i].x / 1200) * 100}%`,
                 ['--y' as string]: `${(STATIONS[i].y / 250) * 100}%`,
                 ['--line' as string]: `var(--line-${i + 1})`,
+                ['--next' as string]: `var(--line-${Math.min(i + 2, 6)})`,
               }}
             >
               <span className="map__dot" aria-hidden="true" />

@@ -685,7 +685,7 @@ a {
     top: 0;
     bottom: 0;
     width: 10px;
-    background: var(--line);
+    background: var(--next);
   }
 
   .map__stops li:last-child {

@@ -70,7 +70,7 @@ export function Receipt() {
   const standIn = photo.isSample ? 'This trip used the stand-in picture. Its hidden note is made up.' : null
   const arrived = last ? `Arrived after ${last.index} ${last.index === 1 ? 'pass' : 'passes'}` : 'Arrived, not passed on'
 
-  /** Draws the same ticket as a picture file. */
+  /** Draws the same receipt as a picture file. */
   const save = () => {
     const css = getComputedStyle(document.documentElement)
     const token = (name: string) => css.getPropertyValue(name).trim()
@@ -108,7 +108,7 @@ export function Receipt() {
     const headH = 150
     const bodyH = blocks.reduce((sum, b) => sum + 30 + b.rows.length * 26 + 20, 0)
     const footH = (standIn ? 26 : 0) + 64
-    const height = pad + headH + bodyH + 28 + picH + 34 + footH + pad
+    const height = pad + headH + bodyH + 36 + picH + 34 + footH + pad
 
     c.width = width * scale
     c.height = height * scale
@@ -159,7 +159,17 @@ export function Receipt() {
       y += 30 + b.rows.length * 26 + 20
     })
     ctx.fillRect(pad, y, width - pad * 2, 2)
-    y += 28
+    y += 14
+    // The tear line above the stub.
+    ctx.setLineDash([9, 7])
+    ctx.lineWidth = 3
+    ctx.strokeStyle = ink
+    ctx.beginPath()
+    ctx.moveTo(0, y)
+    ctx.lineTo(width, y)
+    ctx.stroke()
+    ctx.setLineDash([])
+    y += 22
 
     // Before and after, cropped to fill their frames.
     const picW = (width - pad * 2 - 16) / 2
@@ -188,14 +198,14 @@ export function Receipt() {
       ctx.fillText(standIn, pad, y)
       y += 26
     }
-    ctx.fillText(`${TODAY.format(new Date())}. Ticket no. ${serial}`, pad, y)
+    ctx.fillText(`${TODAY.format(new Date())}. Receipt no. ${serial}`, pad, y)
     ctx.fillText('Made on your device. Nothing was uploaded.', pad, y + 24)
 
     c.toBlob((blob) => {
       if (!blob) return
       const a = document.createElement('a')
       a.href = URL.createObjectURL(blob)
-      a.download = 'follow-one-photo-ticket.png'
+      a.download = 'follow-one-photo-receipt.png'
       a.click()
       setTimeout(() => URL.revokeObjectURL(a.href), 1000)
     }, 'image/png')
@@ -209,7 +219,7 @@ export function Receipt() {
           <p>This is the end of the line. Here is what the trip cost your photo, and what it told the machines about you.</p>
           <div className="actions">
             <button className="button button--light" onClick={save}>
-              Save the ticket as a picture
+              Save the receipt as a picture
             </button>
             <a className="button button--ghost" href="#top">
               Back to the start
@@ -250,7 +260,7 @@ export function Receipt() {
             <p className="ticket__foot">
               {standIn && <span>{standIn}</span>}
               <span>
-                {TODAY.format(new Date())}. Ticket no. <b>{serial}</b>
+                {TODAY.format(new Date())}. Receipt no. <b>{serial}</b>
               </span>
               <span>Made on your device. Nothing was uploaded.</span>
             </p>
