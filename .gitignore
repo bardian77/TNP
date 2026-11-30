@@ -1,0 +1,11 @@
+node_modules
+dist
+.env
+.env.*
+!.env.example
+*.local
+.DS_Store
+.impeccable/questions
+.impeccable/mocks
+.impeccable/review
+.impeccable/config.local.json

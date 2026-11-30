@@ -1,0 +1,63 @@
+# Follow one photo
+
+An Experimentation Portfolio for **The Networked Photograph** (5IMAG022W, University of Westminster, 2026–27).
+
+> Every time you post a photo, you hand it to a chain of machines you never see. They shrink it, read it, copy it and learn from it. This project lets you follow one photo down that chain and see what comes out the other end, and what it told them about you.
+
+You put one photograph on the line and follow it through five stops:
+
+| Stop | What you see |
+|---|---|
+| 1. What's hidden in the file | Where and when it was taken, and on what device |
+| 2. You upload it | What Instagram, WhatsApp, X, Facebook and email each do to it |
+| 3. A machine looks at it | The faces software finds, what it guesses about them, and the fingerprint it keeps |
+| 4. It gets passed along | The game of Telephone: up to 40 screenshots, crops and re-posts |
+| 5. AI describes it and redraws it | A photo turned into words and back into a picture, again and again |
+
+It ends with a receipt: what was lost, and what was learned about you.
+
+**Your photo never leaves your device.** Everything runs in the browser. The site makes no request that carries the picture or its location.
+
+## Status
+
+| Part | State |
+|---|---|
+| Stops 1 to 4 and the receipt | Working |
+| Sample picture | A drawn stand-in with made-up hidden data, until real photographs are added |
+| Stop 2 settings | Estimates from published reports, until the upload test is run (`experiments/README.md`) |
+| Stop 5 | Not run yet. Needs the photographs and a Grok API key |
+
+## Run it
+
+```bash
+npm install
+```
+
+```bash
+npm run dev
+```
+
+Other commands: `npm test` (checks the measuring code), `npm run build`, `npm run measure` (the upload test), `npm run ai` (the AI loop), `npm run samples` (re-makes the stand-in picture).
+
+## How it is put together
+
+- `src/lib/` holds the measuring code. `metrics.ts` is plain arithmetic with tests; `image.ts` and `passes.ts` do the browser-side picture work.
+- `src/stops/` has one file per stop.
+- `scripts/` has the two experiments that feed stops 2 and 5.
+- `experiments/` holds raw evidence; `log/` holds material for the research log.
+- `PRODUCT.md` records what the project is for.
+
+### How the numbers are measured
+
+- **Fine detail left** compares edges and texture in a copy against the same part of the original at the original's scale. Only detail that lines up with the original counts, so compression blocks do not score as detail. An untouched copy reads 100%.
+- **Frame left** is the share of the original frame that has not been cropped away.
+- **Fingerprint** is a 64-bit "difference hash", the kind of code platforms use to recognise a picture they have seen before.
+
+## References
+
+- Hito Steyerl, "In Defense of the Poor Image" (2009) and "Mean Images" (2023)
+- Trevor Paglen, "Invisible Images (Your Pictures Are Looking at You)" (2016)
+- Kate Crawford and Trevor Paglen, "Excavating AI" (2019)
+- Lev Manovich, *The Language of New Media* (2001)
+
+Face reading uses the open-source `@vladmandic/face-api` models, served from this site.
