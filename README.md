@@ -62,6 +62,11 @@ Other commands: `npm test` (checks the measuring code), `npm run build`, `npm ru
 
 `public/samples/placeholder.jpg` is not a photograph. It is drawn by `scripts/make-placeholder-sample.mjs` (an SVG street scene rendered to JPEG), and its hidden data (Bologna, 14 July 2026, iPhone 15) is written in by the same script.
 
-The AI loop at stop 5 uses two free open-source models run locally, with no API key: `Salesforce/blip-image-captioning-large` writes the description and `stabilityai/sd-turbo` (a fast Stable Diffusion, non-commercial research licence) draws from it. To add a chain: `pip install -r scripts/requirements-ai.txt`, then `python scripts/ai-telephone.py <photo> "<title>" --rounds 6`.
+### Stop 5: the AI loop
+
+Stop 5 uses two free open-source models with no API key: `Salesforce/blip-image-captioning-large` writes the description and `stabilityai/sd-turbo` (a fast Stable Diffusion, non-commercial research licence) draws from it. Install the libraries once with `pip install -r scripts/requirements-ai.txt`; the models (about 6 GB) download on first use.
+
+- **On the public site** it shows chains made ahead of time. To add one: `python scripts/ai-telephone.py <photo> "<title>" --rounds 6`.
+- **On your own computer** it can redraw whatever photo is loaded, live. Run `npm run live`, wait for "Ready", and open http://127.0.0.1:8765 on the same computer. Stop 5 then shows a "Redraw my photo" button. The photo is handed to the program on that machine and goes nowhere else. The program listens only on that computer, answers only pages opened on it, and saves nothing.
 
 Face reading uses the open-source `@vladmandic/face-api` models, served from this site.

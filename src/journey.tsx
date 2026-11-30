@@ -34,9 +34,11 @@ export interface Findings {
   chosenUpload: string
   faces: number | null
   lastPass: Generation | null
+  /** Set when the photo was redrawn live by the program on this computer. */
+  redrawn: { rounds: number; lastWords: string } | null
 }
 
-const EMPTY: Findings = { uploads: [], chosenUpload: 'instagram', faces: null, lastPass: null }
+const EMPTY: Findings = { uploads: [], chosenUpload: 'instagram', faces: null, lastPass: null, redrawn: null }
 
 interface Journey {
   photo: Photo | null

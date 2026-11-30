@@ -7,12 +7,7 @@ alone. The new picture is described, redrawn, and so on.
     python scripts/ai-telephone.py photos/my-photo.jpg "Bologna at dusk" --rounds 6
 
 Writes the pictures and words to public/ai/ and adds the chain to public/ai/chains.json,
-which the site shows at the last stop.
-
-Models (downloaded from Hugging Face on first run, a few GB in total):
-  describing: Salesforce/blip-image-captioning-large
-  drawing:    stabilityai/sd-turbo (a fast Stable Diffusion; non-commercial research licence)
-Both run on an ordinary processor. A graphics card is used if there is one.
+which the site shows at the last stop. See scripts/ai_models.py for the models used.
 """
 
 import argparse
@@ -22,13 +17,10 @@ import time
 from datetime import datetime, timezone
 from pathlib import Path
 
-import torch
-from diffusers import AutoPipelineForText2Image
 from PIL import Image, ImageOps
-from transformers import BlipForConditionalGeneration, BlipProcessor
 
-DESCRIBER = "Salesforce/blip-image-captioning-large"
-DRAWER = "stabilityai/sd-turbo"
+from ai_models import DESCRIBER, DRAWER, Models, working_size
+
 OUT = Path(__file__).resolve().parent.parent / "public" / "ai"
 
 parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
@@ -39,31 +31,7 @@ parser.add_argument("--seed", type=int, default=1, help="the same seed gives the
 parser.add_argument("--steps", type=int, default=2, help="drawing steps; more is slower and a little cleaner")
 args = parser.parse_args()
 
-device = "cuda" if torch.cuda.is_available() else "cpu"
-processor = BlipProcessor.from_pretrained(DESCRIBER)
-describer = BlipForConditionalGeneration.from_pretrained(DESCRIBER).to(device)
-drawer = AutoPipelineForText2Image.from_pretrained(DRAWER).to(device)
-drawer.set_progress_bar_config(disable=True)
-
-
-def describe(image: Image.Image) -> str:
-    inputs = processor(image, return_tensors="pt").to(device)
-    with torch.no_grad():
-        tokens = describer.generate(**inputs, max_new_tokens=60, num_beams=4)
-    words = processor.decode(tokens[0], skip_special_tokens=True).strip()
-    return words[0].upper() + words[1:] + ("" if words.endswith(".") else ".")
-
-
-def draw(words: str, width: int, height: int, seed: int) -> Image.Image:
-    generator = torch.Generator(device).manual_seed(seed)
-    return drawer(prompt=words, num_inference_steps=args.steps, guidance_scale=0.0, width=width, height=height, generator=generator).images[0]
-
-
-def working_size(image: Image.Image) -> tuple[int, int]:
-    """About half a megapixel in the photo's own shape, in the multiples of 64 the drawer needs."""
-    scale = (512 * 512 / (image.width * image.height)) ** 0.5
-    return max(256, round(image.width * scale / 64) * 64), max(256, round(image.height * scale / 64) * 64)
-
+models = Models(steps=args.steps)
 
 OUT.mkdir(parents=True, exist_ok=True)
 slug = re.sub(r"[^a-z0-9]+", "-", args.photo.stem.lower()).strip("-")
@@ -85,8 +53,8 @@ chain = {
 
 for i in range(1, args.rounds + 1):
     began = time.time()
-    words = describe(current)
-    current = draw(words, width, height, args.seed + i)
+    words = models.describe(current)
+    current = models.draw(words, width, height, args.seed + i)
     current.save(OUT / f"{slug}-{i}.jpg", quality=88)
     chain["rounds"].append({"image": f"./ai/{slug}-{i}.jpg", "words": words})
     print(f"round {i} ({time.time() - began:.0f}s): {words}", flush=True)

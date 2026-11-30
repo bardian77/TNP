@@ -60,7 +60,13 @@ export function Receipt() {
         : 'You did not pass it on.',
     })
 
-    out.push({ stop: STOPS[4].short, what: 'Your photo was not sent to any AI. This stop shows chains made ahead of time.' })
+    const r = findings.redrawn
+    out.push({
+      stop: STOPS[4].short,
+      what: r
+        ? `A program on this computer redrew it ${r.rounds} ${r.rounds === 1 ? 'time' : 'times'}. By the end it saw only: “${r.lastWords}”`
+        : 'Your photo was not sent to any AI. This stop shows chains made ahead of time.',
+    })
     return out
   }, [photo, findings])
 
@@ -68,6 +74,7 @@ export function Receipt() {
   const last = findings.lastPass
   const serial = photo.fingerprint.toUpperCase().replace(/(.{4})(?=.)/g, '$1 ')
   const standIn = photo.isSample ? 'This trip used the stand-in picture. Its hidden note is made up.' : null
+  const madeHere = findings.redrawn ? 'Made on this computer. Nothing went onto the internet.' : 'Made on your device. Nothing was uploaded.'
   const arrived = last ? `Arrived after ${last.index} ${last.index === 1 ? 'pass' : 'passes'}` : 'Arrived, not passed on'
 
   /** Draws the same receipt as a picture file. */
@@ -199,7 +206,7 @@ export function Receipt() {
       y += 26
     }
     ctx.fillText(`${TODAY.format(new Date())}. Receipt no. ${serial}`, pad, y)
-    ctx.fillText('Made on your device. Nothing was uploaded.', pad, y + 24)
+    ctx.fillText(madeHere, pad, y + 24)
 
     c.toBlob((blob) => {
       if (!blob) return
@@ -262,7 +269,7 @@ export function Receipt() {
               <span>
                 {TODAY.format(new Date())}. Receipt no. <b>{serial}</b>
               </span>
-              <span>Made on your device. Nothing was uploaded.</span>
+              <span>{madeHere}</span>
             </p>
           </div>
         </div>
